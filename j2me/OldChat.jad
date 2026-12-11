@@ -1,0 +1,8 @@
+MIDlet-Name: Old.Chat
+MIDlet-Version: 1.0.0
+MIDlet-Vendor: Old.Chat
+MIDlet-1: Old.Chat,,OldChatMidlet
+MIDlet-Jar-URL: OldChat.jar
+MIDlet-Jar-Size: 21643
+MicroEdition-Profile: MIDP-2.0
+MicroEdition-Configuration: CLDC-1.1

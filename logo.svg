@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" width="520" height="380">
+  <title>OldChat Messenger</title>
+  <defs>
+    <linearGradient id="bub" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fae2f"/>
+      <stop offset="1" stop-color="#1e8c1e"/>
+    </linearGradient>
+  </defs>
+  <!-- Balao de conversa verde estilo mensageiro antigo -->
+  <path d="M90 40 H350 A30 30 0 0 1 380 70 V200 A30 30 0 0 1 350 230 H180 L105 292 V230 H90 A30 30 0 0 1 60 200 V70 A30 30 0 0 1 90 40 Z"
+        fill="url(#bub)" stroke="#14662a" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Brilho glossy retrô -->
+  <ellipse cx="165" cy="82" rx="115" ry="26" fill="#ffffff" opacity="0.18"/>
+  <!-- Pontinhos de "digitando..." em amarelo claro -->
+  <circle cx="145" cy="138" r="20" fill="#ffffe0"/>
+  <circle cx="220" cy="138" r="20" fill="#ffe873"/>
+  <circle cx="295" cy="138" r="20" fill="#ffffe0"/>
+  <!-- Ponto amarelo de destaque -->
+  <circle cx="352" cy="72" r="14" fill="#ffe873" stroke="#14662a" stroke-width="5"/>
+  <!-- Nome -->
+  <text x="260" y="352" text-anchor="middle" font-family="Tahoma,Verdana,Arial,sans-serif" font-size="62" font-weight="bold" fill="#14662a">Old<tspan fill="#c19a00">.</tspan>Chat</text>
+</svg>

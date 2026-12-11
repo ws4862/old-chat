@@ -29,7 +29,7 @@ except ImportError:
         s = s or ''
         return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
-PORT = 8000
+PORT = int(os.environ.get('PORT', '8000'))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 USERS_FILE = os.path.join(DATA_DIR, 'online.json')

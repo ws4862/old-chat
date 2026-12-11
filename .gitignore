@@ -4,3 +4,5 @@ __pycache__/
 *.log
 data/
 j2me/build/
+Android/build/
+Android/debug.keystore

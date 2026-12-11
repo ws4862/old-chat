@@ -65,6 +65,7 @@ j2me/
   ChatCanvas.java    tela de conversa (balões MSN, polling)
   stubs/             stubs MIDP só para compilar sem o Wireless Toolkit
   build.sh           build reprodutível do .jar/.jad
+Android/             app Android 4.0+ (API 14): fontes, manifest, build.sh, Old.Chat.apk
 data/                criado em runtime (online.json, messages.json) — ignorado pelo git
 ```
 
@@ -75,6 +76,16 @@ data/                criado em runtime (online.json, messages.json) — ignorado
 - O servidor usa threads + timeout por conexão: um celular pendurado
   não trava os outros.
 - Presença expira sozinha: quem fica 90s sem heartbeat sai da lista.
+
+## App Android (`.apk`, Android 4.0+)
+
+App nativo em Java (sem dependências), mesmo fluxo do J2ME:
+IP/host + porta + http/https → email → contatos online → conversa MSN
+em tempo real (long-polling). Requer **Android 4.0 (API 14) ou posterior**.
+
+```sh
+cd Android && sh build.sh   # gera Old.Chat.apk assinado (debug)
+```
 
 ## Licença
 

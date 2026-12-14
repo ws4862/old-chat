@@ -49,6 +49,7 @@ class Ui {
     static EditText field(Activity a, LinearLayout body, String label, String value, int inputType) {
         TextView l = new TextView(a);
         l.setText(label);
+        l.setTextColor(Color.BLACK);
         l.setTextSize(14);
         l.setPadding(0, 10, 0, 4);
         body.addView(l);
@@ -56,6 +57,8 @@ class Ui {
         e.setText(value);
         e.setInputType(inputType);
         e.setSingleLine(true);
+        e.setTextColor(Color.BLACK);
+        e.setHintTextColor(Color.GRAY);
         e.setBackgroundColor(Color.WHITE);
         e.setPadding(12, 12, 12, 12);
         body.addView(e);

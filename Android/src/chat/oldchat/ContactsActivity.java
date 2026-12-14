@@ -4,9 +4,12 @@ import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.graphics.Color;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import org.json.JSONObject;
 
@@ -52,11 +55,13 @@ public class ContactsActivity extends ListActivity {
         foot.setBackgroundColor(MainActivity.LEMON);
         android.widget.Button b1 = new android.widget.Button(this);
         b1.setText("Atualizar");
+        b1.setTextColor(Color.BLACK);
         b1.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { refresh(); }
         });
         android.widget.Button b2 = new android.widget.Button(this);
         b2.setText("Servidor");
+        b2.setTextColor(Color.BLACK);
         b2.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { finish(); }
         });
@@ -93,8 +98,7 @@ public class ContactsActivity extends ListActivity {
                             for (String e : all) if (!e.equalsIgnoreCase(email)) emails.add(e);
                             List<String> show = new ArrayList<String>(emails);
                             if (show.isEmpty()) show.add("(ninguem online)");
-                            setListAdapter(new ArrayAdapter<String>(ContactsActivity.this,
-                                    android.R.layout.simple_list_item_1, show));
+                            setListAdapter(new RowAdapter(show));
                             busy = false;
                         }
                     });
@@ -108,6 +112,21 @@ public class ContactsActivity extends ListActivity {
                 }
             }
         }).start();
+    }
+
+    /* linha do contato: texto preto explicito (o tema padrao pinta de branco no fundo claro) */
+    private class RowAdapter extends ArrayAdapter<String> {
+        RowAdapter(List<String> items) { super(ContactsActivity.this, 0, items); }
+
+        @Override public View getView(int pos, View convert, ViewGroup parent) {
+            TextView t = new TextView(ContactsActivity.this);
+            t.setText(getItem(pos));
+            t.setTextColor(Color.BLACK);
+            t.setTextSize(17);
+            t.setPadding(20, 14, 20, 14);
+            t.setBackgroundColor(MainActivity.LYELLOW);
+            return t;
+        }
     }
 
     @Override protected void onListItemClick(ListView l, View v, int position, long id) {

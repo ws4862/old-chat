@@ -74,6 +74,9 @@ public class ChatActivity extends ListActivity {
         foot.setBackgroundColor(MainActivity.LEMON);
         etText = new EditText(this);
         etText.setHint("Mensagem...");
+        etText.setTextColor(Color.BLACK);
+        etText.setHintTextColor(Color.GRAY);
+        etText.setBackgroundColor(Color.WHITE);
         etText.setSingleLine(false);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         etText.setLayoutParams(lp);

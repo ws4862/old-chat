@@ -42,15 +42,18 @@ public class MainActivity extends Activity {
 
         TextView lp = new TextView(this);
         lp.setText("Protocolo:");
+        lp.setTextColor(Color.BLACK);
         lp.setTextSize(14);
         lp.setPadding(0, 14, 0, 4);
         body.addView(lp);
         rgProto = new RadioGroup(this);
         RadioButton rbHttp = new RadioButton(this);
         rbHttp.setText("http");
+        rbHttp.setTextColor(Color.BLACK);
         rbHttp.setId(1);
         RadioButton rbHttps = new RadioButton(this);
         rbHttps.setText("https");
+        rbHttps.setTextColor(Color.BLACK);
         rbHttps.setId(2);
         rgProto.addView(rbHttp);
         rgProto.addView(rbHttps);

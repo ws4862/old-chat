@@ -66,6 +66,7 @@ j2me/
   stubs/             stubs MIDP só para compilar sem o Wireless Toolkit
   build.sh           build reprodutível do .jar/.jad
 Android/             app Android 4.0+ (API 14): fontes, manifest, build.sh, Old.Chat.apk
+macos/               instalador macOS (.pkg) + scripts de build (PyInstaller arm64)
 data/                criado em runtime (online.json, messages.json) — ignorado pelo git
 ```
 
@@ -86,6 +87,28 @@ em tempo real (long-polling). Requer **Android 4.0 (API 14) ou posterior**.
 ```sh
 cd Android && sh build.sh   # gera Old.Chat.apk assinado (debug)
 ```
+
+## App macOS (`.pkg`)
+
+Instalador nativo para macOS Apple Silicon (arm64) — o `.pkg` instala
+`OldChat.app` em `/Applications`. Ao abrir, o servidor sobe na porta 8000;
+basta abrir o navegador em `http://localhost:8000`.
+
+```sh
+# baixar macos/OldChat.pkg e dar dois cliques (instalação normal)
+# remover: sudo pkgutil --forget com.felipecarvalho.oldchat && rm -rf /Applications/OldChat.app
+```
+
+Rebuild:
+
+```sh
+cd macos && sh build.sh    # gera dist/OldChat.app via PyInstaller
+cd .. && sh macos/build_pkg.sh   # gera macos/OldChat.pkg
+```
+
+> Build atual é arm64 (Apple Silicon). Para Intel seria necessário um
+> runner x86-64 separado — o `.pkg` segue a mesma estrutura, basta
+> recompilar em máquina Intel.
 
 ## Licença
 

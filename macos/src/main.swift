@@ -45,6 +45,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextFieldDelegate {
         buildUI()
         showServer()
         window.makeKeyAndOrderFront(nil)
+        window.setFrame(NSRect(x: 0, y: 0, width: 440, height: 640), display: true)
+        window.center()
         NSApp.activate(ignoringOtherApps: true)
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { true }
@@ -130,6 +132,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextFieldDelegate {
         root.trailingAnchor.constraint(equalTo: content.trailingAnchor).isActive = true
         root.topAnchor.constraint(equalTo: content.topAnchor).isActive = true
         root.bottomAnchor.constraint(equalTo: content.bottomAnchor).isActive = true
+        root.widthAnchor.constraint(greaterThanOrEqualToConstant: 440).isActive = true
+        root.heightAnchor.constraint(greaterThanOrEqualToConstant: 600).isActive = true
         let header = NSView(frame: .zero)
         header.wantsLayer = true
         header.layer?.backgroundColor = GREEN.cgColor
@@ -199,7 +203,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextFieldDelegate {
         logo.attributedStringValue = la
         logo.alignment = .center
         stack.addArrangedSubview(logo)
-        stack.addArrangedSubview(label("Digite o servidor e seu email para ver quem esta online e conversar. Sem senha.", size: 13, color: .darkGray, align: .center))
+        let noteLabel = label("Digite o servidor e seu email para ver quem esta online e conversar. Sem senha.", size: 13, color: .darkGray, align: .center)
+        stack.addArrangedSubview(noteLabel)
         let sp = NSView(frame: .zero); sp.heightAnchor.constraint(equalToConstant: 6).isActive = true; stack.addArrangedSubview(sp)
         stack.addArrangedSubview(label("Servidor (IP/host):", size: 13))
         hostField = textField(ud.string(forKey: "host") ?? "127.0.0.1", "192.168.0.10 ou oldchat.com")
@@ -219,7 +224,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextFieldDelegate {
         stack.addArrangedSubview(entrarBtn)
         serverStatus = label("", size: 13, color: ERRCOL)
         stack.addArrangedSubview(serverStatus)
-        for sub in stack.arrangedSubviews { sub.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true }
+        let wide: [NSView] = [logo, noteLabel, hostField, portField, emailField, entrarBtn]
+        for sub in wide { sub.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true }
         return v
     }
 

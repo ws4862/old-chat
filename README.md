@@ -66,7 +66,7 @@ j2me/
   stubs/             stubs MIDP só para compilar sem o Wireless Toolkit
   build.sh           build reprodutível do .jar/.jad
 Android/             app Android 4.0+ (API 14): fontes, manifest, build.sh, Old.Chat.apk
-macos/               instalador macOS (.pkg) + scripts de build (PyInstaller arm64)
+macos/               cliente macOS universal (Intel+ARM): fontes Swift, build.sh, build_pkg.sh, OldChat.pkg
 data/                criado em runtime (online.json, messages.json) — ignorado pelo git
 ```
 
@@ -88,27 +88,31 @@ em tempo real (long-polling). Requer **Android 4.0 (API 14) ou posterior**.
 cd Android && sh build.sh   # gera Old.Chat.apk assinado (debug)
 ```
 
-## App macOS (`.pkg`)
+## App macOS (cliente, `.pkg`)
 
-Instalador nativo para macOS Apple Silicon (arm64) — o `.pkg` instala
-`OldChat.app` em `/Applications`. Ao abrir, o servidor sobe na porta 8000;
-basta abrir o navegador em `http://localhost:8000`.
+Cliente nativo **universal (Intel x86_64 + Apple Silicon arm64)**, macOS 13+,
+mesmo visual MSN verde/amarelo claro do Android/J2ME. **Nao e servidor**:
+ele conecta no servidor Old.Chat (o `server.py` continua rodando onde voce
+quiser — PC, Koyeb etc.).
+
+Fluxo (igual ao Android): IP/host + porta + http/https -> email ->
+contatos online (tempo real) -> conversa com baloes MSN.
 
 ```sh
-# baixar macos/OldChat.pkg e dar dois cliques (instalação normal)
+# instalar: dois cliques em macos/OldChat.pkg (instala /Applications/OldChat.app)
 # remover: sudo pkgutil --forget com.felipecarvalho.oldchat && rm -rf /Applications/OldChat.app
 ```
 
-Rebuild:
+Rebuild (requer Swift/Xcode Command Line Tools):
 
 ```sh
-cd macos && sh build.sh    # gera dist/OldChat.app via PyInstaller
-cd .. && sh macos/build_pkg.sh   # gera macos/OldChat.pkg
+cd macos && sh build.sh       # swiftc arm64 + x86_64 -> lipo universal -> OldChat.app assinado (ad-hoc)
+cd macos && sh build_pkg.sh   # gera macos/OldChat.pkg
 ```
 
-> Build atual é arm64 (Apple Silicon). Para Intel seria necessário um
-> runner x86-64 separado — o `.pkg` segue a mesma estrutura, basta
-> recompilar em máquina Intel.
+Notas: minimo macOS 13 (as libs de compatibilidade Swift do CLT sao arm64-only e
+impedem cross-compile Intel para macOS <= 12); ATS liberado no app para
+conectar em servidor http na rede local.
 
 ## Licença
 

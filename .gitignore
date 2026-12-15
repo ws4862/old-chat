@@ -6,3 +6,5 @@ data/
 j2me/build/
 Android/build/
 Android/debug.keystore
+macos/dist/
+macos/build/

@@ -164,5 +164,5 @@ storyboards e sem Auto Layout. Detalhes do protótipo e das limitações em
 
 ## Licença
 
-Uso livre para estudo e testes em hardware antigo. Divirta-se conversando
-como em 2005. 💬
+Esse software **foi criado pela WatServices para uso te todos** caso de interesse sobre a Wat: **<https://watsite.loca.lt>**
+> se falhar: <https://watsite.neocities.org/status>

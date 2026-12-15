@@ -1,8 +1,9 @@
 # Old.Chat
 
-Mensageiro retrô estilo MSN (verde + amarelo claro) para celulares antigos:
-navegador web simples (HTML4, sem JavaScript obrigatório) e app J2ME
-(MIDP-2.0/CLDC-1.1) para BlackBerry e celulares antigos.
+Mensageiro retrô estilo MSN (verde + amarelo claro): servidor web leve
+(HTML4, sem JavaScript obrigatório) para navegadores antigos, app J2ME
+(MIDP-2.0/CLDC-1.1) para BlackBerry/celulares antigos, app Android 4.0+
+e cliente nativo para macOS — todos com o mesmo visual e o mesmo logo.
 
 Sem cadastro e sem senha: você digita seu email, vê quem está online
 e clica para conversar. As mensagens chegam em tempo real via
@@ -66,7 +67,7 @@ j2me/
   stubs/             stubs MIDP só para compilar sem o Wireless Toolkit
   build.sh           build reprodutível do .jar/.jad
 Android/             app Android 4.0+ (API 14): fontes, manifest, build.sh, Old.Chat.apk
-macos/               cliente macOS universal (Intel+ARM): fontes Swift, build.sh, build_pkg.sh, OldChat.pkg
+macos/               cliente macOS universal (Intel+ARM): src/ (Swift + make_icon.py), build.sh, build_pkg.sh, OldChat.pkg
 data/                criado em runtime (online.json, messages.json) — ignorado pelo git
 ```
 
@@ -90,29 +91,59 @@ cd Android && sh build.sh   # gera Old.Chat.apk assinado (debug)
 
 ## App macOS (cliente, `.pkg`)
 
-Cliente nativo **universal (Intel x86_64 + Apple Silicon arm64)**, macOS 13+,
-mesmo visual MSN verde/amarelo claro do Android/J2ME. **Nao e servidor**:
-ele conecta no servidor Old.Chat (o `server.py` continua rodando onde voce
-quiser — PC, Koyeb etc.).
+Cliente nativo em Swift/AppKit, **universal (Intel x86_64 + Apple Silicon arm64)**
+para **macOS 13 ou posterior**, com o mesmo visual MSN verde/amarelo-claro do
+Android e do J2ME. O app usa a logo atual do projeto (`logo.svg`) como
+**ícone** (Dock/Finder) e como imagem na tela inicial.
 
-Fluxo (igual ao Android): IP/host + porta + http/https -> email ->
-contatos online (tempo real) -> conversa com baloes MSN.
+> **Não é servidor:** o app para Mac é só o cliente. Ele conecta no servidor
+> Old.Chat (`server.py`) rodando onde você quiser — neste Mac, em outro PC
+> da rede local ou num provedor (Koyeb/Render). Sem servidor no ar, não há
+> com quem conversar.
+
+Fluxo (igual ao Android/J2ME):
+
+1. Digite **servidor (IP/host)**, **porta** (`8000`) e escolha **http ou https**
+2. Digite seu **email** e clique **Entrar** (sem senha)
+3. Veja quem está **online** (a lista atualiza sozinha) e clique num contato
+4. Converse em tempo real (balões estilo MSN, long-polling); Enter envia
+
+Servidor, porta, protocolo e email ficam salvos e são reaproveitados
+na próxima abertura.
+
+### Instalar / abrir / remover
 
 ```sh
 # instalar: dois cliques em macos/OldChat.pkg (instala /Applications/OldChat.app)
-# remover: sudo pkgutil --forget com.felipecarvalho.oldchat && rm -rf /Applications/OldChat.app
+open /Applications/OldChat.app
+
+# remover:
+sudo pkgutil --forget com.felipecarvalho.oldchat
+sudo rm -rf /Applications/OldChat.app
 ```
 
-Rebuild (requer Swift/Xcode Command Line Tools):
+### Recompilar
+
+Requer **Xcode Command Line Tools** (Swift) e **Python 3 com Pillow**
+(só para gerar o ícone a partir do `logo.svg`):
 
 ```sh
-cd macos && sh build.sh       # swiftc arm64 + x86_64 -> lipo universal -> OldChat.app assinado (ad-hoc)
+cd macos && sh build.sh       # compila arm64 + x86_64, monta binário universal e o ícone
 cd macos && sh build_pkg.sh   # gera macos/OldChat.pkg
 ```
 
-Notas: minimo macOS 13 (as libs de compatibilidade Swift do CLT sao arm64-only e
-impedem cross-compile Intel para macOS <= 12); ATS liberado no app para
-conectar em servidor http na rede local.
+O `build.sh` rasteriza `../logo.svg` com `qlmanage`, apara o fundo branco
+com `src/make_icon.py`, monta `AppIcon.icns` via `iconutil` e copia
+`logo.png` para dentro do app (tela inicial). O binário é **universal**
+(`lipo` x86_64+arm64) e assinado de forma **ad-hoc** (sem certificado pago —
+o Gatekeeper pode pedir “Abrir mesmo assim” na primeira vez).
+
+Notas:
+
+- Mínimo **macOS 13**: as libs de compatibilidade Swift do CLT são arm64-only
+  e impedem gerar o binário Intel para macOS ≤ 12 nesta toolchain.
+- O `Info.plist` libera **ATS** (rede local/carregamentos arbitrários) para
+  o cliente poder falar **http** com o servidor na sua rede.
 
 ## Licença
 

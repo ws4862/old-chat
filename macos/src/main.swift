@@ -196,13 +196,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextFieldDelegate {
         stack.leadingAnchor.constraint(equalTo: v.leadingAnchor, constant: 28).isActive = true
         stack.trailingAnchor.constraint(equalTo: v.trailingAnchor, constant: -28).isActive = true
         stack.topAnchor.constraint(equalTo: v.topAnchor, constant: 20).isActive = true
-        let logo = NSTextField(labelWithString: "")
+        let logoText = NSTextField(labelWithString: "")
         let la = NSMutableAttributedString(string: "Old", attributes: [.foregroundColor: DGREEN, .font: NSFont.boldSystemFont(ofSize: 30)])
         la.append(NSAttributedString(string: ".", attributes: [.foregroundColor: GOLD, .font: NSFont.boldSystemFont(ofSize: 30)]))
         la.append(NSAttributedString(string: "Chat", attributes: [.foregroundColor: DGREEN, .font: NSFont.boldSystemFont(ofSize: 30)]))
-        logo.attributedStringValue = la
-        logo.alignment = .center
-        stack.addArrangedSubview(logo)
+        logoText.attributedStringValue = la
+        logoText.alignment = .center
+        let logoView: NSView
+        if let path = Bundle.main.path(forResource: "logo", ofType: "png"), let img = NSImage(contentsOfFile: path) {
+            let iv = NSImageView(image: img)
+            iv.imageScaling = .scaleProportionallyUpOrDown
+            iv.translatesAutoresizingMaskIntoConstraints = false
+            iv.heightAnchor.constraint(equalToConstant: 110).isActive = true
+            iv.setContentHuggingPriority(.defaultLow, for: .horizontal)
+            logoView = iv
+        } else {
+            logoView = logoText
+        }
+        stack.addArrangedSubview(logoView)
         let noteLabel = label("Digite o servidor e seu email para ver quem esta online e conversar. Sem senha.", size: 13, color: .darkGray, align: .center)
         stack.addArrangedSubview(noteLabel)
         let sp = NSView(frame: .zero); sp.heightAnchor.constraint(equalToConstant: 6).isActive = true; stack.addArrangedSubview(sp)
@@ -224,7 +235,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextFieldDelegate {
         stack.addArrangedSubview(entrarBtn)
         serverStatus = label("", size: 13, color: ERRCOL)
         stack.addArrangedSubview(serverStatus)
-        let wide: [NSView] = [logo, noteLabel, hostField, portField, emailField, entrarBtn]
+        let wide: [NSView] = [logoView, noteLabel, hostField, portField, emailField, entrarBtn]
         for sub in wide { sub.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true }
         return v
     }

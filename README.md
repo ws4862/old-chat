@@ -2,9 +2,10 @@
 
 Mensageiro retrô estilo MSN (verde + amarelo claro): servidor web leve
 (HTML4, sem JavaScript obrigatório) para navegadores antigos, app J2ME
-(MIDP-2.0/CLDC-1.1) para BlackBerry/celulares antigos, app Android 4.0+,
-cliente nativo para macOS e cliente para iPhone antigo (iOS 4.2.1–10) —
-todos com o mesmo visual e o mesmo logo.
+(MIDP-2.0/CLDC-1.1) para BlackBerry/celulares antigos, app Android 4.0+ e
+cliente nativo para macOS — todos com o mesmo visual e o mesmo logo. Para
+iPhone antigo (iOS 4.2.1–10) há apenas uma ideia/protótipo guardado em
+`clients/ios/` para o futuro (nada compilado/publicado por enquanto).
 
 Sem cadastro e sem senha: você digita seu email, vê quem está online
 e clica para conversar. As mensagens chegam em tempo real via
@@ -69,7 +70,7 @@ j2me/
   build.sh           build reprodutível do .jar/.jad
 Android/             app Android 4.0+ (API 14): fontes, manifest, build.sh, Old.Chat.apk
 macos/               cliente macOS universal (Intel+ARM): src/ (Swift + make_icon.py), build.sh, build_pkg.sh, OldChat.pkg
-clients/ios/         cliente iOS 4.2.1–10 (Obj-C/UIKit, armv7): src/, Resources/, Makefile (IPA unsigned), README.md
+clients/ios/         ideia futura/protótipo iOS 4.2.1–10 (Obj-C/UIKit, armv7): src/, Resources/, Makefile, README.md
 data/                criado em runtime (online.json, messages.json) — ignorado pelo git
 ```
 
@@ -147,36 +148,19 @@ Notas:
 - O `Info.plist` libera **ATS** (rede local/carregamentos arbitrários) para
   o cliente poder falar **http** com o servidor na sua rede.
 
-## App iOS (iPhone antigo, iOS 4.2.1–10)
+## Ideia futura: cliente iOS (iPhone antigo, iOS 4.2.1–10)
 
-Cliente nativo em **Objective-C + UIKit** com visual **skeuomórfico estilo
-iOS 6** (gloss, gradientes, fundo de linho, bolhas MSN), para rodar de
-**iOS 4.2.1 (iPhone 3G) até o iOS 10** — deployment target 4.2.1, binário
-**armv7** (e fat armv6+armv7 opcional para o 3G), sem ARC, sem storyboards
-e sem Auto Layout. Usa a logo atual como ícone e na tela de login.
-Detalhes completos (tabela por versão/aparelho, limitações) em
-[`clients/ios/README.md`](clients/ios/README.md).
+Por enquanto, o suporte para iPhone antigo é **só uma ideia para o futuro**:
+há um protótipo em código-fonte em `clients/ios/` (Objective-C + UIKit,
+visual **skeuomórfico estilo iOS 6**, logo do projeto, mesmo fluxo contra o
+mesmo servidor), mas **nada foi compilado ou publicado para iPhone por
+enquanto** — sem build, sem instalação e sem suporte ativo.
 
-Mesmo fluxo dos outros clientes: servidor (IP/host) + porta `8000` +
-http/https → email (sem senha) → contatos online → conversa com
-long-polling. A API do servidor não mudou.
-
-### Gerar o `.ipa` unsigned (sem conta paga)
-
-O binário armv7 exige SDKs antigos (os atuais só têm arm64): **Xcode 5.1.1**
-(SDK iOS 7.1) em VM Mavericks/Mac antigo — o **Xcode 4.6.3** só para a fat
-armv6 do iPhone 3G. O `Makefile` compila sem GUI e zippa um IPA
-**unsigned** (sem `_CodeSignature`/provisioning, sem codesign):
-
-```sh
-cd clients/ios && make ipa            # armv7 (3GS/4 em diante)
-cd clients/ios && make ipa ARMV6=1    # fat armv6+armv7 (inclui o 3G)
-```
-
-Instalação em aparelho antigo: **jailbreak + AppSync** e instalar o
-`.ipa` localmente (Filza, `ideviceinstaller -i OldChat.ipa` ou SSH) —
-passo a passo e limitações em [`clients/ios/README.md`](clients/ios/README.md).
-iOS 11+ não executa apps de 32 bits, então o suporte vai até o iOS 10.
+Se um dia for retomado, a ideia é um cliente leve de **iOS 4.2.1 (iPhone 3G)
+até o iOS 10**, armv7 (com armv6 opcional para o 3G), sem ARC, sem
+storyboards e sem Auto Layout. Detalhes do protótipo e das limitações em
+[`clients/ios/README.md`](clients/ios/README.md). O iOS 11+ abandonou apps de
+32 bits, então qualquer retomada seguiria até o iOS 10.
 
 ## Licença
 

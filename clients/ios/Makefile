@@ -1,19 +1,16 @@
-# Old.Chat para iOS antigo (4.2.1 - 10.x) - build sem Xcode GUI e SEM assinatura.
+# Old.Chat para iOS antigo (4.2.1 - 10.x) - PROTOTIPO / IDEIA PARA O FUTURO.
 #
-# Compila com clang do Xcode usando o SDK do iPhone OS, alvo armv7 (e armv6
-# opcional para o iPhone 3G), deployment target 4.2.1. O .ipa gerado e
-# UNSIGNED (so o Payload/OldChat.app zipado): nao precisa de conta paga,
-# certificado nem provisioning profile. Instala em aparelho com jailbreak
-# (ver README.md). Nenhum passo aqui chama codesign/productbuild/xcodebuild
-# de archive, entao funciona igual no Xcode 5.1.1 (recomendado) e em versoes
-# mais novas que ainda tenham as bibliotecas armv7 no SDK (ate o Xcode 9.4.1).
+# Por enquanto nao ha compilacao nem publicacao para iPhone: este Makefile
+# fica guardado como estudo de como o bundle era montado (clang + SDK antigo
+# do iPhone OS, alvo armv7 e armv6 opcional para o iPhone 3G, deployment
+# target 4.2.1, sem depender da GUI do Xcode). Nenhum passo aqui chama
+# codesign/productbuild/xcodebuild de archive.
 #
 # Uso:
-#   make ipa            -> OldChat.ipa (armv7, iOS 4.2.1-10)
-#   make ipa ARMV6=1    -> fat armv6+armv7 (inclui iPhone 3G; exige SDK iOS 6.1/Xcode 4.6.3)
 #   make app            -> so o bundle build/OldChat.app
+#   make ARMV6=1 app    -> fat armv6+armv7 (exige SDK iOS 6.1/Xcode 4.6.3)
 #   make clean
-#   SDK_DIR=/caminho/do/sdk make ipa   (override manual do SDK)
+#   SDK_DIR=/caminho/do/sdk make app   (override manual do SDK)
 
 SHELL := /bin/sh
 APP_NAME   := OldChat
@@ -22,7 +19,6 @@ MIN_OS     := 4.2.1
 BUILD_DIR  := build
 OBJ_DIR    := $(BUILD_DIR)/obj
 APP_DIR    := $(BUILD_DIR)/$(APP_NAME).app
-IPA_FILE   := OldChat.ipa
 
 # --- deteccao do SDK do iPhone OS -------------------------------------------
 ifndef SDK_DIR
@@ -52,8 +48,8 @@ endif
 CFLAGS_COMMON := -isysroot $(SDK_DIR) -miphoneos-version-min=$(MIN_OS) -O2 -Wall -Wextra \
 	-Wno-unused-parameter -fno-objc-arc -I src
 
-.PHONY: all ipa app clean check-sdk
-all: ipa
+.PHONY: all app clean check-sdk
+all: app
 
 check-sdk:
 	@echo "SDK:     $(SDK_DIR)"
@@ -102,16 +98,5 @@ $(APP_DIR): $(BUILD_DIR)/$(APP_NAME) Info.plist $(wildcard Resources/*.png)
 	@echo "Bundle pronto: $(APP_DIR) ($(ARCHS))"
 	@file $(APP_DIR)/$(APP_NAME)
 
-# --- IPA unsigned (sem assinatura, sem provisioning) --------------------------
-ipa: $(IPA_FILE)
-
-$(IPA_FILE): $(APP_DIR)
-	rm -rf $(BUILD_DIR)/Payload $(IPA_FILE)
-	mkdir -p $(BUILD_DIR)/Payload
-	cp -R $(APP_DIR) $(BUILD_DIR)/Payload/$(APP_NAME).app
-	cd $(BUILD_DIR) && zip -qry ../$(IPA_FILE) Payload
-	@echo "IPA UNSIGNED gerado: $(IPA_FILE) (instale em aparelho com jailbreak - ver README.md)"
-	@ls -lh $(IPA_FILE)
-
 clean:
-	rm -rf $(BUILD_DIR) $(IPA_FILE)
+	rm -rf $(BUILD_DIR)
